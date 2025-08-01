@@ -1,0 +1,551 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+Name = "Ta Turkish armed forcesh Script By xxxomer12345678 V6 🇹🇷",
+LoadingTitle = "Rayfield Yükleniyor...",
+LoadingSubtitle = "Lütfen bekleyin...",
+ConfigurationSaving = {
+Enabled = true,
+FolderName = "TA_GUI_V6",
+FileName = "Config"
+},
+Discord = {
+Enabled = false
+},
+KeySystem = false
+})
+
+Rayfield:Notify({
+Title = "Hoşgeldin Kral!",
+Content = "Kralsın kardeşim hilemizi kullandığın için en güzel hileyi size çıkarmak için yaptık sizde discord sunucumuza gelin",
+Duration = 10,
+Image = 4483362458,
+Actions = {
+Tamam = {
+Name = "Anladım",
+Callback = function() end
+}
+}
+})
+
+local tab1 = Window:CreateTab("👤 Oyuncu")
+local tab2 = Window:CreateTab("📜 Farklı Şeyler")
+local tab3 = Window:CreateTab("😎 İşine Yarar")
+local tab4 = Window:CreateTab("😂 Troll")
+local tab5 = Window:CreateTab("⚔️ Model/")
+
+-- OYUNCU SEKMESİ
+tab1:CreateButton({
+Name = "Noclip 👤",
+Callback = function()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local noclip = true
+
+RunService.Stepped:Connect(function()  
+        if noclip and LocalPlayer.Character then  
+            for _, v in pairs(LocalPlayer.Character:GetDescendants()) do  
+                if v:IsA("BasePart") then  
+                    v.CanCollide = false  
+                end  
+            end  
+        end  
+    end)  
+end
+
+})
+
+tab1:CreateButton({
+Name = "Kaçma 🐦",
+Callback = function()
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humrp = char:WaitForChild("HumanoidRootPart")
+local originalPos = humrp.Position
+
+local screenGui = Instance.new("ScreenGui", player.PlayerGui)  
+    screenGui.Name = "KacMenu"  
+    screenGui.ResetOnSpawn = false  
+
+    local function createBtn(text, pos, callback)  
+        local btn = Instance.new("TextButton", screenGui)  
+        btn.Size = UDim2.new(0, 120, 0, 40)  
+        btn.Position = pos  
+        btn.BackgroundTransparency = 0.5  
+        btn.BackgroundColor3 = Color3.new(0, 0, 0)  
+        btn.TextColor3 = Color3.new(1, 1, 1)  
+        btn.Text = text  
+        btn.Font = Enum.Font.Gotham  
+        btn.TextSize = 14  
+        btn.MouseButton1Click:Connect(callback)  
+    end  
+
+    createBtn("Kaç", UDim2.new(0, 20, 0.6, 0), function()  
+        humrp.CFrame = CFrame.new(5877.07, 11.72, -3677.44)  
+        local blok = Instance.new("Part", workspace)  
+        blok.Size = Vector3.new(10,1,10)  
+        blok.Position = Vector3.new(5877.07, 11.2, -3677.44)  
+        blok.Anchored = true  
+        blok.Transparency = 0.5  
+        blok.BrickColor = BrickColor.Red()  
+    end)  
+
+    createBtn("Geri Gel", UDim2.new(0, 20, 0.7, 0), function()  
+        humrp.CFrame = CFrame.new(originalPos)  
+    end)  
+end
+
+})
+
+tab1:CreateButton({
+Name = "Shapes R6",
+Callback = function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-FE-R6-SHAPESHIFTER-ANIMATION-24907"))()
+end
+})
+
+tab1:CreateButton({
+Name = "Subay Spawnpoint",
+Callback = function()
+local player = game.Players.LocalPlayer
+player.CharacterAdded:Connect(function(char)
+local spawn = workspace:FindFirstChild("Spawnlar")
+if spawn and spawn:FindFirstChild("Ordu Subaylar\196\177") then
+wait(0.1)
+char:WaitForChild("HumanoidRootPart").CFrame = spawn["Ordu Subaylar\196\177"].CFrame + Vector3.new(0, 5, 0)
+end
+end)
+end
+})
+
+tab1:CreateButton({
+Name = "Ölümsüzlük 👤",
+Callback = function()
+local player = game.Players.LocalPlayer
+local name = player.Name
+local path1 = game:GetService("StarterPlayer").StarterCharacterScripts:FindFirstChild("Scriptler")
+if path1 then path1:Destroy() end
+
+local path2 = workspace:FindFirstChild(name)  
+    if path2 and path2:FindFirstChild("Scriptler") then  
+        path2.Scriptler:Destroy()  
+    end  
+end
+
+})
+
+-- İŞİNE YARAR SEKMESİ
+tab3:CreateButton({
+Name = "Det Kaçma 🐦",
+Callback = function()
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+local RunService = game:GetService("RunService")
+local espPart = nil
+local loop = nil
+
+local screenGui = Instance.new("ScreenGui", player.PlayerGui)  
+    screenGui.Name = "DetKacmaGui"  
+    screenGui.ResetOnSpawn = false  
+
+    local frame = Instance.new("Frame", screenGui)  
+    frame.Size = UDim2.new(0, 180, 0, 80)  
+    frame.Position = UDim2.new(0, 10, 0.6, 0)  
+    frame.BackgroundTransparency = 0.4  
+    frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)  
+
+    local label = Instance.new("TextLabel", frame)  
+    label.Size = UDim2.new(1, 0, 0.4, 0)  
+    label.Position = UDim2.new(0, 0, 0, 0)  
+    label.Text = "Det Kaçma"  
+    label.BackgroundTransparency = 1  
+    label.TextColor3 = Color3.new(1, 1, 1)  
+    label.Font = Enum.Font.GothamBold  
+    label.TextSize = 16  
+
+    local startBtn = Instance.new("TextButton", frame)  
+    startBtn.Size = UDim2.new(1, 0, 0.3, 0)  
+    startBtn.Position = UDim2.new(0, 0, 0.4, 0)  
+    startBtn.Text = "Başlat"  
+    startBtn.BackgroundColor3 = Color3.fromRGB(60, 180, 60)  
+    startBtn.TextColor3 = Color3.new(0,0,0)  
+    startBtn.Font = Enum.Font.Gotham  
+    startBtn.TextSize = 14  
+
+    local stopBtn = Instance.new("TextButton", frame)  
+    stopBtn.Size = UDim2.new(1, 0, 0.3, 0)  
+    stopBtn.Position = UDim2.new(0, 0, 0.7, 0)  
+    stopBtn.Text = "Durdur"  
+    stopBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)  
+    stopBtn.TextColor3 = Color3.new(1,1,1)  
+    stopBtn.Font = Enum.Font.Gotham  
+    stopBtn.TextSize = 14  
+
+    local function startFunc()  
+        if loop then loop:Disconnect() end  
+        loop = RunService.Heartbeat:Connect(function()  
+            local closest = nil  
+            local minDist = math.huge  
+            for _, plr in pairs(game.Players:GetPlayers()) do  
+                if plr ~= player then  
+                    local chr = plr.Character  
+                    if chr and chr:FindFirstChild("HumanoidRootPart") and plr.Backpack:FindFirstChild("Detain") then  
+                        local dist = (hrp.Position - chr.HumanoidRootPart.Position).Magnitude  
+                        if dist < minDist then  
+                            closest = plr  
+                            minDist = dist  
+                        end  
+                    end  
+                end  
+            end  
+
+            if closest and closest.Character then  
+                local enemyHRP = closest.Character:FindFirstChild("HumanoidRootPart")  
+                if enemyHRP and minDist < 20 then  
+                    local offset = hrp.CFrame.LookVector * -5  
+                    hrp.CFrame = CFrame.new(hrp.Position + offset)  
+
+                    if not espPart then  
+                        espPart = Instance.new("BillboardGui", closest.Character)  
+                        espPart.Size = UDim2.new(0, 100, 0, 40)  
+                        espPart.StudsOffset = Vector3.new(0, 3, 0)  
+                        espPart.AlwaysOnTop = true  
+                        local txt = Instance.new("TextLabel", espPart)  
+                        txt.Size = UDim2.new(1, 0, 1, 0)  
+                        txt.Text = "det var reis"  
+                        txt.TextColor3 = Color3.new(1,0,0)  
+                        txt.BackgroundTransparency = 1  
+                        txt.Font = Enum.Font.GothamBold  
+                        txt.TextSize = 14  
+                    end  
+                end  
+            end  
+        end)  
+    end  
+
+    local function stopFunc()  
+        if loop then loop:Disconnect() end  
+        if espPart then espPart:Destroy() end  
+    end  
+
+    startBtn.MouseButton1Click:Connect(startFunc)  
+    stopBtn.MouseButton1Click:Connect(stopFunc)  
+end
+
+})
+
+tab3:CreateButton({
+Name = "Gun Mod",
+Callback = function()
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local backpack = player:FindFirstChild("Backpack")
+
+local function modifyGunProperties(gunModuleScript)  
+        if gunModuleScript and gunModuleScript:IsA("ModuleScript") then  
+            local gun = require(gunModuleScript)  
+            gun.Scope = true  
+            gun.Speed = -5  
+            gun.Damage = 1000999999999  
+            gun.Ammo = 999999999999999999999  
+            gun.MaxAmmo = 999999999999999999998999999  
+        end  
+    end  
+
+    local gunNames = {  
+        "AKM", "AWP", "MPT-76", "UMP-45", "Glock-17",   
+        "Desert Eagle", "Remington 870", "HK416", "M4A4", "SCAR-20", "G3"  
+    }  
+
+    for _, tool in pairs(character:GetChildren()) do  
+        if tool:IsA("Tool") and table.find(gunNames, tool.Name) then  
+            local gunModuleScript = tool:FindFirstChild("TA")  
+            modifyGunProperties(gunModuleScript)  
+        end  
+    end  
+
+    if backpack then  
+        for _, tool in pairs(backpack:GetChildren()) do  
+            if tool:IsA("Tool") and table.find(gunNames, tool.Name) then  
+                tool.Parent = character  
+                local gunModuleScript = tool:FindFirstChild("TA")  
+                modifyGunProperties(gunModuleScript)  
+            end  
+        end  
+    end  
+end
+
+})-- 3. Buton: Araba Menü (Sonsuz Kaydırmalı, Sürüklenebilir)
+
+tab3:CreateButton({
+    Name = "🚗 Araba Menü",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        if player.PlayerGui:FindFirstChild("ArabaMenusu") then player.PlayerGui.ArabaMenusu:Destroy() end
+
+        local gui = Instance.new("ScreenGui", player.PlayerGui)
+        gui.Name = "ArabaMenusu"
+        gui.ResetOnSpawn = false
+
+        local frame = Instance.new("Frame", gui)
+        frame.Size = UDim2.new(0, 180, 0, 300)
+        frame.Position = UDim2.new(0, 10, 0.4, 0)
+        frame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+        frame.Active = true
+        frame.Draggable = true
+
+        local title = Instance.new("TextLabel", frame)
+        title.Size = UDim2.new(1, 0, 0, 30)
+        title.Text = "🚗 Arabalar"
+        title.BackgroundTransparency = 1
+        title.TextColor3 = Color3.new(1,1,1)
+        title.Font = Enum.Font.GothamBold
+        title.TextSize = 14
+
+        local scroll = Instance.new("ScrollingFrame", frame)
+        scroll.Position = UDim2.new(0, 5, 0, 35)
+        scroll.Size = UDim2.new(1, -10, 1, -40)
+        scroll.CanvasSize = UDim2.new(0, 0, 20, 0)
+        scroll.ScrollBarThickness = 6
+        scroll.BackgroundTransparency = 1
+
+        local layout = Instance.new("UIListLayout", scroll)
+        layout.SortOrder = Enum.SortOrder.LayoutOrder
+        layout.Padding = UDim.new(0, 4)
+
+        local arabaFolder = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Arabalar")
+        if arabaFolder then
+            for _, araba in pairs(arabaFolder:GetChildren()) do
+                if araba:IsA("Model") then
+                    local btn = Instance.new("TextButton", scroll)
+                    btn.Size = UDim2.new(1, 0, 0, 28)
+                    btn.BackgroundColor3 = Color3.fromRGB(60, 100, 160)
+                    btn.TextColor3 = Color3.new(1, 1, 1)
+                    btn.Text = araba.Name
+                    btn.Font = Enum.Font.Gotham
+                    btn.TextSize = 13
+                    btn.MouseButton1Click:Connect(function()
+                        local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+                        if hrp then
+                            hrp.CFrame = araba:GetModelCFrame() + Vector3.new(0, 5, 0)
+                        end
+                    end)
+                end
+            end
+        end
+    end
+})
+
+-- 4. Buton: Silah Kill All BETA (Tüm Oyunculara Remote)
+
+tab3:CreateButton({
+    Name = "🔫 Silah Kill All BETA",
+    Callback = function()
+        local args = {
+            [1] = "local folder = Instance.new('RemoteEvent')\n\nfolder.Name = \"_FEBYPASS32\"\nfolder.Parent = game:GetService(\"JointsService\")\n\nlocal loadstring = require(13684410229)\nfolder.OnServerEvent:Connect(function(_2)\nloadstring(_2)()\nend)\n"
+        }
+
+        for _, plr in pairs(game.Players:GetPlayers()) do
+            if plr ~= game.Players.LocalPlayer then
+                game:GetService("ReplicatedStorage").SilahTA.SilahRemotes.Damage:FireServer(unpack(args))
+            end
+        end
+    end
+})tab4:CreateButton({
+    Name = "🚗 Araba Kontrol",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local char = player.Character or player.CharacterAdded:Wait()
+        local hrp = char:WaitForChild("HumanoidRootPart")
+
+        -- GUI Oluştur
+        local gui = Instance.new("ScreenGui", player.PlayerGui)
+        gui.Name = "ArabaKontrolGUI"
+        gui.ResetOnSpawn = false
+
+        local frame = Instance.new("Frame", gui)
+        frame.Size = UDim2.new(0, 180, 0, 120)
+        frame.Position = UDim2.new(0, 10, 0.6, 0)
+        frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        frame.Active = true
+        frame.Draggable = true
+
+        local btn1 = Instance.new("TextButton", frame)
+        btn1.Size = UDim2.new(1, -10, 0, 40)
+        btn1.Position = UDim2.new(0, 5, 0, 10)
+        btn1.Text = "🧍 Oyunculara Git"
+        btn1.Font = Enum.Font.GothamBold
+        btn1.TextSize = 13
+        btn1.TextColor3 = Color3.new(1, 1, 1)
+        btn1.BackgroundColor3 = Color3.fromRGB(60, 120, 200)
+
+        local btn2 = Instance.new("TextButton", frame)
+        btn2.Size = UDim2.new(1, -10, 0, 40)
+        btn2.Position = UDim2.new(0, 5, 0, 65)
+        btn2.Text = "🏠 Tks Base'e Git"
+        btn2.Font = Enum.Font.GothamBold
+        btn2.TextSize = 13
+        btn2.TextColor3 = Color3.new(1, 1, 1)
+        btn2.BackgroundColor3 = Color3.fromRGB(200, 100, 60)
+
+        -- VehicleFly Fonksiyonu
+        local function vehicleFlyTo(pos)
+            local vehicle = nil
+            for _, v in pairs(workspace:GetDescendants()) do
+                if v:IsA("VehicleSeat") and v.Occupant and v.Occupant.Parent == char then
+                    vehicle = v.Parent
+                    break
+                end
+            end
+            if vehicle then
+                local bp = Instance.new("BodyPosition", vehicle.PrimaryPart or vehicle:FindFirstChildWhichIsA("BasePart"))
+                bp.Position = pos
+                bp.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+                bp.D = 1000
+                bp.P = 20000
+                wait(4)
+                bp:Destroy()
+            end
+        end
+
+        -- Oyuncuya git butonu
+        btn1.MouseButton1Click:Connect(function()
+            local closest = nil
+            local mindist = math.huge
+            for _, plr in pairs(game.Players:GetPlayers()) do
+                if plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                    local dist = (hrp.Position - plr.Character.HumanoidRootPart.Position).Magnitude
+                    if dist < mindist then
+                        mindist = dist
+                        closest = plr
+                    end
+                end
+            end
+            if closest and closest.Character then
+                vehicleFlyTo(closest.Character.HumanoidRootPart.Position + Vector3.new(0, 3, 0))
+            end
+        end)
+
+        -- TKS BASE butonu
+        btn2.MouseButton1Click:Connect(function()
+            vehicleFlyTo(Vector3.new(3101.20, 35.33, -171.09))
+        end)
+    end
+})tab4:CreateButton({
+    Name = "💃 Dans ke",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fe-r6-animations-I-found-random-tho-47049"))()
+    end
+})
+
+tab4:CreateButton({
+    Name = "🗡️ Kılıç al",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-TXT-KNIFE-RED-BIG-43286"))()
+    end
+})
+
+tab4:CreateButton({
+    Name = "🔫 Silah al",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-TXT-SNIPER-43274"))()
+    end
+})tab4:CreateButton({
+    Name = "📍 TKS BASE TELEPORT",
+    Callback = function()
+        local char = game.Players.LocalPlayer.Character
+        if char and workspace:FindFirstChild("Metro") then
+            char:PivotTo(workspace.Metro.Duraklar["TSK Base"]:GetPivot())
+        end
+    end
+})
+
+tab4:CreateButton({
+    Name = "🤣 Troll Menü",
+    Callback = function()
+        local CoreGui = game:GetService("CoreGui")
+        local Players = game:GetService("Players")
+        local LocalPlayer = Players.LocalPlayer
+
+        local ScreenGui = Instance.new("ScreenGui", CoreGui)
+        ScreenGui.Name = "TrollMenu"
+        ScreenGui.ResetOnSpawn = false
+
+        local Frame = Instance.new("Frame", ScreenGui)
+        Frame.Size = UDim2.new(0, 200, 0, 300)
+        Frame.Position = UDim2.new(1, -210, 0.3, 0)
+        Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+        Frame.Active = true
+        Frame.Draggable = true
+
+        local ScrollingFrame = Instance.new("ScrollingFrame", Frame)
+        ScrollingFrame.Size = UDim2.new(1, 0, 1, -40)
+        ScrollingFrame.Position = UDim2.new(0, 0, 0, 0)
+        ScrollingFrame.CanvasSize = UDim2.new(0, 0, 10, 0)
+        ScrollingFrame.ScrollBarThickness = 6
+
+        local SearchBox = Instance.new("TextBox", Frame)
+        SearchBox.Size = UDim2.new(1, 0, 0, 30)
+        SearchBox.Position = UDim2.new(0, 0, 1, -30)
+        SearchBox.PlaceholderText = "Oyuncu ara"
+        SearchBox.BackgroundColor3 = Color3.fromRGB(255, 255, 150)
+        SearchBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer then
+                local Btn = Instance.new("TextButton", ScrollingFrame)
+                Btn.Size = UDim2.new(1, 0, 0, 30)
+                Btn.Text = plr.Name
+                Btn.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+                Btn.MouseButton1Click:Connect(function()
+                    local RunService = game:GetService("RunService")
+                    local char = LocalPlayer.Character
+                    local target = plr.Character
+                    local rotating = true
+
+                    local loop
+                    loop = RunService.Heartbeat:Connect(function()
+                        if char and target and target:FindFirstChild("HumanoidRootPart") then
+                            local tPos = target.HumanoidRootPart.Position
+                            local angle = tick() * 5
+                            local offset = Vector3.new(math.cos(angle), 0, math.sin(angle)) * 2
+                            char:PivotTo(CFrame.new(tPos + offset))
+                        else
+                            loop:Disconnect()
+                        end
+                    end)
+
+                    local stopBtn = Instance.new("TextButton", Frame)
+                    stopBtn.Text = "Durdur"
+                    stopBtn.Size = UDim2.new(1, 0, 0, 30)
+                    stopBtn.Position = UDim2.new(0, 0, 1, -60)
+                    stopBtn.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
+                    stopBtn.MouseButton1Click:Connect(function()
+                        if loop then loop:Disconnect() end
+                        stopBtn:Destroy()
+                    end)
+                end)
+            end
+        end
+    end
+})
+
+tab4:CreateButton({
+    Name = "🌍 Yerin Altına Gir / Çık",
+    Callback = function()
+        local CoreGui = game:GetService("CoreGui")
+        local ScreenGui = Instance.new("ScreenGui", CoreGui)
+        ScreenGui.Name = "YerAltıMenu"
+        ScreenGui.ResetOnSpawn = false
+
+        local Frame = Instance.new("Frame", ScreenGui)
+        Frame.Size = UDim2.new(0, 130, 0, 80)
+        Frame.Position = UDim2.new(0, 10, 0.4, 0)
+        Frame.BackgroundColor3 = Color3.fromRGB(255, 220, 0)
+        Frame.Active = true
+        Frame.Draggable = true
+
+        local btn1 = Instance.new("TextButton", Frame)
+        btn1.Size 
